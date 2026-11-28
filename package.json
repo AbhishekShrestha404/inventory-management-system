@@ -2,7 +2,10 @@
   "name": "mavya-inventory",
   "private": true,
   "type": "module",
-  "workspaces": ["server", "web"],
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w web\"",
     "build": "npm run build -w server && npm run build -w web",
@@ -12,5 +15,8 @@
     "test": "npm run test -w server",
     "test:smoke": "npm run build -w server && node server/test/smoke.mjs"
   },
-  "devDependencies": { "concurrently": "^9.1.2" }
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "concurrently": "^9.1.2"
+  }
 }
