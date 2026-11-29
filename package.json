@@ -13,7 +13,9 @@
     "db:setup": "npm run db:setup -w server",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
     "test": "npm run test -w server",
-    "test:smoke": "npm run build -w server && node server/test/smoke.mjs"
+    "test:unit": "npm run test -w web",
+    "test:smoke": "npm run build -w server && node server/test/smoke.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

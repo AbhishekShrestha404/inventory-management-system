@@ -41,8 +41,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:unit
       - run: npm run build
       - run: npm run test:smoke
+      - run: npx playwright install --with-deps chromium
+      - name: Test owner workflow in Chromium
+        env:
+          E2E_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+        run: npm run test:e2e
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
